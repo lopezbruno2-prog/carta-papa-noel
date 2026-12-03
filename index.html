@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta a Papá Noel 🎅</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--rojo:#b3202a;--verde:#1f5e3b;--crema:#fff8ec;--dorado:#d4a537;--noche:#0e1a2b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,sans-serif;background:radial-gradient(circle at top,#1b3050,var(--noche)) fixed;color:#2b2b2b;min-height:100vh;overflow-x:hidden}
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:5}
+#intro{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:radial-gradient(circle,#1b3050,var(--noche));transition:opacity .8s}
+#intro.oculto{opacity:0;pointer-events:none}
+#intro p{color:#fff;opacity:.85}
+.sobre{width:270px;height:175px;background:var(--crema);border-radius:8px;position:relative;cursor:pointer;box-shadow:0 20px 40px rgba(0,0,0,.45);animation:flotar 3s ease-in-out infinite;perspective:600px}
+.sobre::before{content:"";position:absolute;top:0;left:0;border-left:135px solid transparent;border-right:135px solid transparent;border-top:100px solid #efe0c0;transform-origin:top;transition:transform .7s}
+.sobre.abierto::before{transform:rotateX(180deg)}
+.sello{position:absolute;top:74px;left:50%;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;background:var(--rojo);display:grid;place-items:center;font-size:24px;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:transform .5s,opacity .5s}
+.sobre.abierto .sello{transform:translateX(-50%) scale(0);opacity:0}
+.para{position:absolute;bottom:12px;width:100%;text-align:center;font-family:'Mountains of Christmas',cursive;font-size:23px;color:var(--rojo)}
+@keyframes flotar{50%{transform:translateY(-10px)}}
+main{position:relative;z-index:2;max-width:920px;margin:0 auto;padding:32px 16px 60px}
+.carta{position:relative;overflow:hidden;background:var(--crema);border-radius:16px;padding:34px 22px 22px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:aparecer .8s both}
+.carta::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:repeating-linear-gradient(45deg,var(--rojo) 0 12px,#fff 12px 24px)}
+h1{font-family:'Mountains of Christmas',cursive;color:var(--rojo);font-size:clamp(34px,9vw,52px);text-align:center;line-height:1.1}
+.mensaje{white-space:pre-line;text-align:center;margin:14px 0 8px;line-height:1.6}
+.firma{text-align:right;font-family:'Mountains of Christmas',cursive;font-size:24px;color:var(--verde)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:26px 0 16px;padding-bottom:6px}
+.tab{flex:none;border:2px solid var(--dorado);background:transparent;color:#fff;padding:8px 16px;border-radius:999px;font:700 14px Nunito,sans-serif;cursor:pointer}
+.tab.activa{background:var(--dorado);color:var(--noche)}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--crema);border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.35);display:flex;flex-direction:column;animation:aparecer .5s both}
+@keyframes aparecer{from{opacity:0;transform:translateY(20px)}}
+.foto{position:relative;aspect-ratio:4/3;background:#fff;display:grid;place-items:center;font-size:64px}
+.foto img{width:100%;height:100%;object-fit:contain;padding:10px}
+.badge{position:absolute;top:8px;left:8px;background:rgba(14,26,43,.75);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+.lazo{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 44%,var(--dorado) 44% 56%,transparent 56%),rgba(179,32,42,.9);color:#fff;display:none;place-items:center;text-align:center;font-family:'Mountains of Christmas',cursive;font-size:26px;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+.card.elegido .lazo{display:grid;animation:aparecer .4s}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:12px;font-weight:700;color:var(--verde);text-transform:uppercase;letter-spacing:.06em}
+.info h3{font-size:18px}
+.desc{font-size:14px;color:#555}
+.pista{background:#f3ead6;border-left:4px solid var(--dorado);padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.4}
+.fila{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.precio{font-weight:700;color:var(--rojo)}
+.botones{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.btn{flex:1;text-align:center;padding:11px;border-radius:10px;font:700 14px Nunito,sans-serif;text-decoration:none;border:none;cursor:pointer;color:#fff}
+.ver{background:var(--rojo)}
+.buscar{background:var(--dorado);color:var(--noche)}
+.elegir{background:var(--verde)}
+footer{text-align:center;color:#fff;opacity:.7;margin-top:40px;font-size:14px}
+</style>
+</head>
+<body>
+
+<canvas id="nieve"></canvas>
+
+<div id="intro">
+  <div class="sobre" id="sobre"><div class="sello">🎅</div><div class="para" id="para"></div></div>
+  <p>Tocá el sobre para abrirlo ✨</p>
+</div>
+
+<main id="app" hidden>
+  <section class="carta">
+    <h1 id="titulo"></h1>
+    <p class="mensaje" id="mensaje"></p>
+    <p class="firma" id="firma"></p>
+  </section>
+  <nav class="tabs" id="tabs"></nav>
+  <section class="grilla" id="grilla"></section>
+  <footer>Hecho con 🎄 y mucho amor · Navidad 2026</footer>
+</main>
+
+<script>
+/* ================== EDITÁ ACÁ ================== */
+const CONFIG = {
+  para: "Para vos, mi amor 💌",
+  titulo: "Querido Papá Noel:",
+  mensaje: "Este año me porté (casi) siempre bien 😇\nTe dejo mi menú de deseos. Algunos tienen link y otros son una pequeña misión para vos 🕵️\nCualquier cosa que venga de vos ya es el mejor regalo.",
+  firma: "Con todo mi amor 🎅"
+};
+
+const REGALOS = [
+  { categoria:"Entradas", nombre:"Boxers",
+    descripcion:"Con lycra o de bambú, los que te parezcan más cómodos.",
+    emoji:"🩲",
+    pista:"Colores: negro, azul o gris.",
+    busqueda:"boxer bambú hombre" },
+
+  { categoria:"Entradas", nombre:"Medias invisibles",
+    descripcion:"Más cortas que un soquete, que no se vean con las zapatillas.",
+    emoji:"🧦",
+    pista:"Que sean de buena marca, de las que no se bajan ni se rompen enseguida.",
+    busqueda:"medias invisibles hombre" },
+
+  { categoria:"Plato principal", nombre:"Remeras básicas",
+    descripcion:"Una negra y una blanca, lisas.",
+    emoji:"👕",
+    pista:"Marcas que me gustan: Barnes Industries, Lesstime, Taller de Santa Clara o El Don.",
+    busqueda:"remeras básicas Barnes Industries Lesstime El Don" },
+
+  { categoria:"Plato principal", nombre:"Remera adidas Trifolio Essentials Oversize",
+    descripcion:"Oversize, 100% algodón, con el trifolio bordado en el pecho.",
+    imagen:"https://assets.adidas.com/images/w_500,f_auto,q_auto/e96a631d1c9f4d7d9eae5afad9963759_9366/Remera_Trifolio_Essentials_Oversize_Negro_KS8905_01_laydown.jpg",
+    emoji:"👕",
+    pista:"La negra. También viene en blanco si te tienta 😉",
+    precio:"$74.999",
+    link:"https://www.adidas.com.ar/remera-trifolio-essentials-oversize/KS8905.html" },
+
+  { categoria:"Plato principal", nombre:"Chomba NikeCourt Heritage",
+    descripcion:"Chomba de tenis clásica, negra con el cuello blanco.",
+    imagen:"",
+    emoji:"🎾",
+    pista:"La negra con cuello blanco (código FQ2101-010).",
+    link:"https://www.nike.com.ar/nikecourt-heritage-fq2101-010/p" },
+
+  { categoria:"Plato principal", nombre:"Zapatillas Nike Field General Suede",
+    descripcion:"De gamuza, estilo retro, verde militar claro con suela crema.",
+    imagen:"",
+    emoji:"👟",
+    pista:"Color Light Army/Natural (código IF0666-300).",
+    link:"https://www.nike.com.ar/nike-field-general-suede-if0666-300/p" },
+
+  { categoria:"Postre", nombre:"Tabla end grain",
+    descripcion:"Tabla de cortar de madera con la veta a la vista (de testa).",
+    emoji:"🪵",
+    pista:"No hace falta que sea muy grande. Buscá 'tabla end grain' o 'tabla de testa'.",
+    busqueda:"tabla end grain madera" }
+];
+/* ============================================== */
+
+const $ = id => document.getElementById(id);
+
+$("para").textContent = CONFIG.para;
+$("titulo").textContent = CONFIG.titulo;
+$("mensaje").textContent = CONFIG.mensaje;
+$("firma").textContent = CONFIG.firma;
+
+let elegidos = [];
+try { elegidos = JSON.parse(localStorage.getItem("elegidos") || "[]"); } catch(e) {}
+const guardar = () => { try { localStorage.setItem("elegidos", JSON.stringify(elegidos)); } catch(e) {} };
+
+const categorias = ["Todos", ...new Set(REGALOS.map(r => r.categoria))];
+let actual = "Todos";
+
+function tabs() {
+  $("tabs").innerHTML = "";
+  categorias.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "tab" + (c === actual ? " activa" : "");
+    b.textContent = c;
+    b.onclick = () => { actual = c; tabs(); render(); };
+    $("tabs").appendChild(b);
+  });
+}
+
+function render() {
+  const g = $("grilla"); g.innerHTML = ""; let n = 0;
+  REGALOS.forEach((r, i) => {
+    if (actual !== "Todos" && r.categoria !== actual) return;
+    const card = document.createElement("article");
+    card.className = "card" + (elegidos.includes(i) ? " elegido" : "");
+    card.style.animationDelay = (n++ * 0.08) + "s";
+    const emoji = r.emoji || "🎁";
+    const google = "https://www.google.com/search?q=" + encodeURIComponent(r.busqueda || r.nombre);
+    const fila = (r.ganas || r.precio)
+      ? `<div class="fila"><span>${r.ganas ? "Ganas: " + "⭐".repeat(r.ganas) : ""}</span><span class="precio">${r.precio || ""}</span></div>`
+      : "";
+    card.innerHTML = `
+      <div class="foto">
+        ${r.imagen ? `<img src="${r.imagen}" alt="${r.nombre}">` : emoji}
+        ${r.imagen && r.ilustrativa ? `<span class="badge">📸 Foto ilustrativa</span>` : ""}
+        <div class="lazo">🎀 Reservado<br>por Papá Noel</div>
+      </div>
+      <div class="info">
+        <span class="cat">${r.categoria}</span>
+        <h3>${r.nombre}</h3>
+        ${r.descripcion ? `<p class="desc">${r.descripcion}</p>` : ""}
+        ${r.pista ? `<p class="pista">🕵️ <b>Pista:</b> ${r.pista}</p>` : ""}
+        ${fila}
+        <div class="botones">
+          ${r.link
+            ? `<a class="btn ver" href="${r.link}" target="_blank" rel="noopener">Ver regalo 🎁</a>`
+            : `<a class="btn buscar" href="${google}" target="_blank" rel="noopener">Buscalo vos 🔍</a>`}
+          <button class="btn elegir">${elegidos.includes(i) ? "Deshacer ↩️" : "Lo elijo 🤫"}</button>
+        </div>
+      </div>`;
+    const img = card.querySelector("img");
+    if (img) img.onerror = () => {
+      img.replaceWith(emoji);
+      const b = card.querySelector(".badge"); if (b) b.remove();
+    };
+    card.querySelector(".elegir").onclick = () => {
+      elegidos = elegidos.includes(i) ? elegidos.filter(x => x !== i) : [...elegidos, i];
+      guardar(); render();
+    };
+    g.appendChild(card);
+  });
+}
+
+$("sobre").onclick = () => {
+  $("sobre").classList.add("abierto");
+  setTimeout(() => {
+    $("intro").classList.add("oculto");
+    $("app").hidden = false;
+    tabs(); render();
+  }, 800);
+};
+
+/* Nieve */
+const cv = $("nieve"), ctx = cv.getContext("2d");
+const copos = [];
+function tam() { cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener("resize", tam); tam();
+for (let i = 0; i < 80; i++) copos.push({ x: Math.random()*innerWidth, y: Math.random()*innerHeight, r: Math.random()*3+1, v: Math.random()*1+0.4, d: Math.random()*2 });
+(function nevar() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  copos.forEach(c => {
+    c.y += c.v; c.x += Math.sin(c.y / 40 + c.d) * 0.4;
+    if (c.y > cv.height) { c.y = -5; c.x = Math.random() * cv.width; }
+    ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
+  });
+  requestAnimationFrame(nevar);
+})();
+</script>
+</body>
+</html>
