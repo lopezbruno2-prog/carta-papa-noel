@@ -112,9 +112,9 @@ const CONFIG = {
   para: 'Para Juli Noel 💌',
   titulo: 'Querida Juli Noel:',
   mensaje: `Este año me porté (casi) siempre bien 😇
-Te armé un menú de sugerencias por niveles: del Papá Noel austero al Papá Noel Chad 💪
+Te armé un menú de sugerencias por niveles: del Papá Noel Humilde al Papá Noel Maradona Master Gold Edition 💪
 Ojo, no es una lista de compras. Es para que elijas uno y listo.
-Nadie espera que compres todo (el Chad un poquito sí, pero no le des bola).
+Nadie espera que compres todo (el Maradona un poquito sí, pero no le des bola).
 Y si no elegís nada de acá, igual sos mi regalo favorito ❤️`,
   firma: 'Con amor (y cero presión), Bruno 🎅'
 };
@@ -129,7 +129,10 @@ const BROMA = {
   texto: 'Con dos joysticks y un par de juegos. Es lo único que pido, en serio.',
   precio: 'Precio: un riñón y medio aguinaldo',
   sello: '😂 ES BROMA',
-  despues: 'Bueno, ahora sí, los pedidos de verdad 👇'
+  despues: 'Bueno, ahora sí, los pedidos de verdad 👇',
+  /* tiempos en milisegundos */
+  revelar: 5000,
+  desaparecer: 8500
 };
 
 const SANTA1 = `<svg viewBox='0 0 120 140' xmlns='http://www.w3.org/2000/svg'><ellipse cx='60' cy='134' rx='28' ry='4' fill='rgba(0,0,0,.15)'/><rect x='49' y='104' width='8' height='26' fill='#b3202a'/><rect x='63' y='104' width='8' height='26' fill='#b3202a'/><rect x='64' y='113' width='6' height='6' fill='#6b8e4e'/><ellipse cx='52' cy='131' rx='7' ry='3.5' fill='#3a2a1a'/><ellipse cx='68' cy='131' rx='7' ry='3.5' fill='#3a2a1a'/><path d='M46 74 L36 98' stroke='#b3202a' stroke-width='7' stroke-linecap='round'/><path d='M74 74 L84 96' stroke='#b3202a' stroke-width='7' stroke-linecap='round'/><rect x='45' y='68' width='30' height='40' rx='9' fill='#b3202a'/><rect x='45' y='92' width='30' height='5' fill='#3a2a1a'/><rect x='57' y='92' width='6' height='5' fill='#9a9a9a'/><rect x='49' y='74' width='9' height='9' fill='#6b8e4e' stroke='#fff' stroke-width='1' stroke-dasharray='2 2'/><circle cx='36' cy='99' r='4' fill='#f3c7a0'/><path d='M83 98 q-7 3 -5 13 q8 5 15 0 q1 -10 -6 -13z' fill='#a07850'/><circle cx='86' cy='107' r='1.6' fill='#5a3e22'/><circle cx='60' cy='50' r='16' fill='#f3c7a0'/><path d='M45 52 q2 13 8 15 l2 -4 l3 5 l2 -4 l3 5 l2 -4 l3 3 q5 -6 6 -16 q-6 6 -15 6 q-9 0 -14 -6z' fill='#f4f4f4'/><path d='M53 57 q7 -3 14 0' stroke='#e0e0e0' stroke-width='3' fill='none' stroke-linecap='round'/><circle cx='54' cy='48' r='1.7' fill='#2b2b2b'/><circle cx='66' cy='48' r='1.7' fill='#2b2b2b'/><path d='M50 45 L56 42 M70 45 L64 42' stroke='#bbb' stroke-width='1.6' stroke-linecap='round'/><path d='M45 40 Q55 14 72 22 Q84 30 85 50 Q79 35 70 32 Q74 36 75 40 Z' fill='#b3202a'/><rect x='42' y='37' width='36' height='7' rx='3.5' fill='#f4f4f4'/><circle cx='85' cy='51' r='4.5' fill='#ddd'/></svg>`;
@@ -141,11 +144,11 @@ const SANTA3 = `<svg viewBox='0 0 120 140' xmlns='http://www.w3.org/2000/svg'><c
 /* foto: archivo subido al repositorio. Si no existe, se muestra el dibujo.
    enfoque: dónde está Papá Noel en la foto (horizontal vertical). zoom: cuánto acercar. */
 const NIVELES = [
-  { n:1, nombre:'Papá Noel Austero', lema:'El aguinaldo todavía no llegó, pero el amor sí.', svg:SANTA1,
+  { n:1, nombre:'Papá Noel Humilde', lema:'El aguinaldo todavía no llegó, pero el amor sí.', svg:SANTA1,
     foto:'nivel1.jpg', enfoque:'70% 35%', zoom:1.3 },
-  { n:2, nombre:'Papá Noel Canchero', lema:'Cobró el aguinaldo y se le nota.', svg:SANTA2,
+  { n:2, nombre:'Papá Noel Original', lema:'Cobró el aguinaldo y se le nota.', svg:SANTA2,
     foto:'nivel2.jpg', enfoque:'42% 25%', zoom:1.9 },
-  { n:3, nombre:'Papá Noel Chad', lema:'Modo leyenda. Solo para valientes.', svg:SANTA3,
+  { n:3, nombre:'Papá Noel Maradona Master Gold Edition', lema:'Modo leyenda. Solo para valientes.', svg:SANTA3,
     foto:'nivel3.jpg', enfoque:'78% 35%', zoom:1.4 }
 ];
 
@@ -344,14 +347,14 @@ function prepararBroma(sec) {
   const lanzar = () => {
     if (hecho) return; hecho = true;
     volumenMusica(.15); fanfarria();
-    setTimeout(() => { b.classList.add('revelada'); trombon(); }, 2700);
-    setTimeout(() => b.classList.add('chau'), 5000);
+    setTimeout(() => { b.classList.add('revelada'); trombon(); }, BROMA.revelar);
+    setTimeout(() => b.classList.add('chau'), BROMA.desaparecer);
     setTimeout(() => {
       b.remove();
       sec.querySelector('.ahora-si').classList.remove('oculta');
       sec.querySelector('.grilla').classList.remove('oculta');
       sonidoElegir(); volumenMusica(1);
-    }, 5600);
+    }, BROMA.desaparecer + 600);
   };
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); lanzar(); } }, { threshold: .6 });
