@@ -34,8 +34,9 @@ h1{font-family:'Mountains of Christmas',cursive;color:var(--rojo);font-size:clam
 .inicio{text-align:center;color:#fff;opacity:.8;font-size:14px;margin:30px 0 6px}
 .parada{display:flex;align-items:center;gap:16px;margin:10px 0 18px;color:#fff}
 .parada.der{flex-direction:row-reverse;text-align:right}
-.medalla{flex:none;width:124px;height:124px;border-radius:50%;background:var(--crema);border:5px solid #9aa3ad;display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.medalla{flex:none;width:140px;height:140px;border-radius:50%;background:var(--crema);border:5px solid #9aa3ad;display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 .medalla svg{width:94%;height:94%}
+.medalla img{width:100%;height:100%;object-fit:cover;display:block}
 .n2 .medalla{border-color:var(--verde)}
 .n3 .medalla{border-color:var(--dorado);animation:brillo 2s ease-in-out infinite}
 @keyframes brillo{50%{box-shadow:0 0 34px 8px rgba(212,165,55,.75)}}
@@ -80,7 +81,7 @@ h1{font-family:'Mountains of Christmas',cursive;color:var(--rojo);font-size:clam
 .elegir{background:var(--verde)}
 .musica{position:fixed;right:16px;bottom:16px;z-index:15;width:54px;height:54px;border-radius:50%;border:2px solid var(--dorado);background:var(--rojo);font-size:24px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 footer{text-align:center;color:#fff;opacity:.7;margin-top:40px;font-size:14px}
-@media(max-width:480px){.medalla{width:104px;height:104px}}
+@media(max-width:480px){.medalla{width:116px;height:116px}}
 </style>
 </head>
 <body>
@@ -118,6 +119,9 @@ Y si no elegís nada de acá, igual sos mi regalo favorito ❤️`,
   firma: 'Con amor (y cero presión), Bruno 🎅'
 };
 
+/* Volumen de la música de fondo: 0 = muda, 0.02 = muy bajita */
+const VOLUMEN_MUSICA = 0.012;
+
 const BROMA = {
   emoji: '🎮',
   etiqueta: 'Pedido oficial',
@@ -134,10 +138,15 @@ const SANTA2 = `<svg viewBox='0 0 120 140' xmlns='http://www.w3.org/2000/svg'><e
 
 const SANTA3 = `<svg viewBox='0 0 120 140' xmlns='http://www.w3.org/2000/svg'><circle cx='60' cy='72' r='56' fill='#d4a537' opacity='.18'/><ellipse cx='60' cy='136' rx='34' ry='4' fill='rgba(0,0,0,.15)'/><rect x='40' y='108' width='16' height='20' fill='#b3202a'/><rect x='64' y='108' width='16' height='20' fill='#b3202a'/><rect x='37' y='125' width='21' height='9' rx='3' fill='#1d1d1d'/><rect x='62' y='125' width='21' height='9' rx='3' fill='#1d1d1d'/><path d='M28 70 L10 77' stroke='#f0b98d' stroke-width='16' stroke-linecap='round'/><path d='M10 77 L14 47' stroke='#f0b98d' stroke-width='13' stroke-linecap='round'/><circle cx='18' cy='67' r='9' fill='#f0b98d'/><circle cx='14' cy='42' r='8' fill='#f0b98d'/><path d='M92 70 L110 77' stroke='#f0b98d' stroke-width='16' stroke-linecap='round'/><path d='M110 77 L106 47' stroke='#f0b98d' stroke-width='13' stroke-linecap='round'/><circle cx='102' cy='67' r='9' fill='#f0b98d'/><circle cx='106' cy='42' r='8' fill='#f0b98d'/><path d='M22 64 L98 64 L80 112 L40 112Z' fill='#f0b98d'/><path d='M34 64 L86 64 L78 112 L42 112Z' fill='#b3202a'/><path d='M47 64 L60 84 L73 64' stroke='#f4f4f4' stroke-width='5' fill='none'/><path d='M50 92 h20 M51 99 h18 M60 88 v18' stroke='#7e141c' stroke-width='2'/><rect x='40' y='104' width='40' height='8' fill='#1d1d1d'/><rect x='52' y='101' width='16' height='13' rx='2' fill='#d4a537'/><rect x='50' y='54' width='20' height='13' fill='#f0b98d'/><rect x='44' y='26' width='32' height='34' rx='10' fill='#f0b98d'/><path d='M43 44 L43 58 Q46 73 60 75 Q74 73 77 58 L77 44 Q70 55 60 55 Q50 55 43 44Z' fill='#f4f4f4'/><path d='M50 56 Q55 52 60 55 Q65 52 70 56 Q65 59 60 57 Q55 59 50 56Z' fill='#e4e4e4'/><path d='M55 62 Q60 66 66 61' stroke='#7a3b2e' stroke-width='2' fill='none' stroke-linecap='round'/><path d='M44 37 h32 v6 q-4 4 -10 2 l-6 -3 l-6 3 q-6 2 -10 -2z' fill='#111'/><path d='M47 39 l6 0' stroke='#fff' stroke-width='1.2' opacity='.7'/><path d='M42 30 Q52 4 74 11 Q84 17 78 30Z' fill='#b3202a'/><rect x='40' y='26' width='40' height='8' rx='4' fill='#f4f4f4'/><circle cx='74' cy='10' r='5' fill='#f4f4f4'/><path d='M100 18 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z' fill='#d4a537'/><path d='M20 16 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5z' fill='#d4a537'/><path d='M104 98 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5z' fill='#d4a537'/></svg>`;
 
+/* foto: archivo subido al repositorio. Si no existe, se muestra el dibujo.
+   enfoque: dónde está Papá Noel en la foto (horizontal vertical). zoom: cuánto acercar. */
 const NIVELES = [
-  { n:1, nombre:'Papá Noel Austero', lema:'El aguinaldo todavía no llegó, pero el amor sí.', svg:SANTA1 },
-  { n:2, nombre:'Papá Noel Canchero', lema:'Cobró el aguinaldo y se le nota.', svg:SANTA2 },
-  { n:3, nombre:'Papá Noel Chad', lema:'Modo leyenda. Solo para valientes.', svg:SANTA3 }
+  { n:1, nombre:'Papá Noel Austero', lema:'El aguinaldo todavía no llegó, pero el amor sí.', svg:SANTA1,
+    foto:'nivel1.jpg', enfoque:'70% 35%', zoom:1.3 },
+  { n:2, nombre:'Papá Noel Canchero', lema:'Cobró el aguinaldo y se le nota.', svg:SANTA2,
+    foto:'nivel2.jpg', enfoque:'42% 25%', zoom:1.9 },
+  { n:3, nombre:'Papá Noel Chad', lema:'Modo leyenda. Solo para valientes.', svg:SANTA3,
+    foto:'nivel3.jpg', enfoque:'78% 35%', zoom:1.4 }
 ];
 
 const REGALOS = [
@@ -231,6 +240,12 @@ function nota(t, frec, dur, vol, dest) {
     o.connect(g); g.connect(dest || master); o.start(t); o.stop(t + dur + .05);
   });
 }
+function notaSuave(t, frec, dur, vol, dest) {
+  const o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = frec;
+  const g = AC.createGain();
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .06); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + .05);
+}
 function tono(t, frec, dur, vol, tipo, hasta) {
   const o = AC.createOscillator(); o.type = tipo; o.frequency.setValueAtTime(frec, t);
   if (hasta) o.frequency.linearRampToValueAtTime(hasta, t + dur);
@@ -268,14 +283,18 @@ function trombon() {
 const NOTA = { C:523.25, D:587.33, E:659.25, F:698.46, G:783.99 };
 const MELODIA = 'E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1 F1 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4'
   .split(' ').map(x => [NOTA[x[0]], parseFloat(x.slice(1))]);
-const PULSO = .3;
+const PULSO = .45;
 function tocarMusica() {
   if (!audio()) return;
   if (document.hidden) { setTimeout(tocarMusica, 1000); return; }
-  if (!musicaGain) { musicaGain = AC.createGain(); musicaGain.gain.value = musicaOn ? 1 : 0; musicaGain.connect(master); }
+  if (!musicaGain) {
+    musicaGain = AC.createGain(); musicaGain.gain.value = musicaOn ? 1 : 0;
+    const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1200;
+    musicaGain.connect(lp); lp.connect(master);
+  }
   const t0 = AC.currentTime + .1; let total = 0;
-  MELODIA.forEach(([f, b]) => { nota(t0 + total * PULSO, f * 2, 1.4, .05, musicaGain); total += b; });
-  setTimeout(tocarMusica, (total * PULSO + 1.5) * 1000);
+  MELODIA.forEach(([f, b]) => { notaSuave(t0 + total * PULSO, f, 1.6, VOLUMEN_MUSICA, musicaGain); total += b; });
+  setTimeout(tocarMusica, (total * PULSO + 5) * 1000);
 }
 function volumenMusica(v) { if (musicaGain && AC) musicaGain.gain.setTargetAtTime(musicaOn ? v : 0, AC.currentTime, .1); }
 $('musica').onclick = () => {
@@ -384,7 +403,12 @@ function mapa() {
     if (k > 0) m.insertAdjacentHTML('beforeend', `<svg class='camino' viewBox='0 0 200 90' preserveAspectRatio='none'><path d='${k % 2 ? 'M60 0 C60 50 140 40 140 90' : 'M140 0 C140 50 60 40 60 90'}' stroke='#fff' stroke-width='4' stroke-dasharray='2 12' stroke-linecap='round' fill='none' opacity='.6' vector-effect='non-scaling-stroke'/></svg>`);
     const sec = document.createElement('section');
     sec.className = 'nivel n' + nv.n;
-    sec.innerHTML = `<div class='parada ${k % 2 ? 'der' : ''}'><div class='medalla'>${nv.svg}</div><div><span class='chip'>Nivel ${nv.n}</span><h2>${nv.nombre}</h2><p>${nv.lema}</p></div></div>${ultimo ? htmlBroma() : ''}<div class='grilla${ultimo ? ' oculta' : ''}'></div>`;
+    const medalla = nv.foto
+      ? `<img src='${nv.foto}' alt='${nv.nombre}' style='object-position:${nv.enfoque || '50% 50%'};transform:scale(${nv.zoom || 1});transform-origin:${nv.enfoque || '50% 50%'}'>`
+      : nv.svg;
+    sec.innerHTML = `<div class='parada ${k % 2 ? 'der' : ''}'><div class='medalla'>${medalla}</div><div><span class='chip'>Nivel ${nv.n}</span><h2>${nv.nombre}</h2><p>${nv.lema}</p></div></div>${ultimo ? htmlBroma() : ''}<div class='grilla${ultimo ? ' oculta' : ''}'></div>`;
+    const im = sec.querySelector('.medalla img');
+    if (im) im.onerror = () => { im.parentNode.innerHTML = nv.svg; };
     const g = sec.querySelector('.grilla');
     REGALOS.forEach((r, i) => { if (r.nivel === nv.n) g.appendChild(tarjeta(r, i)); });
     m.appendChild(sec);
@@ -404,7 +428,7 @@ $('sobre').onclick = () => {
     $('app').hidden = false;
     $('musica').hidden = false;
     mapa(); confeti(); escribir();
-    setTimeout(tocarMusica, 1200);
+    setTimeout(tocarMusica, 2500);
   }, 800);
 };
 
