@@ -4,7 +4,7 @@
 <meta charset='UTF-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1'>
 <title>Carta para Juli Noel 🎅</title>
-<link href='https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;900&family=Caveat:wght@600&display=swap' rel='stylesheet'>
+<link href='https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:ital,wght@0,400;0,700;0,900;1,700&family=Caveat:wght@600&display=swap' rel='stylesheet'>
 <style>
 :root{--rojo:#b3202a;--verde:#1f5e3b;--crema:#fff8ec;--dorado:#d4a537;--noche:#0e1a2b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -22,13 +22,14 @@ body{font-family:Nunito,sans-serif;background:radial-gradient(circle at top,#1b3
 .para{position:absolute;bottom:12px;width:100%;text-align:center;font-family:'Mountains of Christmas',cursive;font-size:23px;color:var(--rojo)}
 @keyframes flotar{50%{transform:translateY(-10px)}}
 main{position:relative;z-index:2;max-width:920px;margin:0 auto;padding:32px 16px 90px}
-.carta{position:relative;overflow:hidden;background:var(--crema);border-radius:16px;padding:34px 22px 22px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:aparecer .8s both;cursor:pointer}
+.carta{position:relative;overflow:hidden;background:var(--crema);border-radius:16px;padding:34px 24px 24px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:aparecer .8s both;cursor:pointer}
 .carta::before{content:'';position:absolute;top:0;left:0;right:0;height:10px;background:repeating-linear-gradient(45deg,var(--rojo) 0 12px,#fff 12px 24px)}
 h1{font-family:'Mountains of Christmas',cursive;color:var(--rojo);font-size:clamp(34px,9vw,52px);text-align:center;line-height:1.1}
-.mensaje{font-family:Caveat,cursive;font-size:25px;line-height:1.35;white-space:pre-line;text-align:center;margin:14px 0 8px;min-height:10em;color:#2b2b2b}
-.escribiendo::after{content:'|';animation:parpadeo .8s steps(1) infinite;color:var(--rojo)}
-@keyframes parpadeo{50%{opacity:0}}
-.firma{text-align:right;font-family:Caveat,cursive;font-size:28px;color:var(--verde);opacity:0;transition:opacity .8s}
+.mensaje{font-family:Nunito,sans-serif;font-size:17px;line-height:1.6;text-align:center;margin:18px auto 10px;max-width:640px;color:#2b2b2b}
+.linea{display:block;margin-bottom:.7em;opacity:0;animation:desvanecer 1.3s ease forwards}
+.mensaje.ya .linea{animation:none;opacity:1}
+@keyframes desvanecer{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.firma{text-align:right;font-family:Nunito,sans-serif;font-style:italic;font-weight:700;font-size:19px;color:var(--rojo);margin-top:6px;opacity:0;transition:opacity 1.2s}
 .firma.ver{opacity:1}
 .oculta{display:none!important}
 .inicio{text-align:center;color:#fff;opacity:.8;font-size:14px;margin:30px 0 6px}
@@ -91,8 +92,9 @@ footer{text-align:center;color:#fff;opacity:.7;margin-top:40px;font-size:14px}
 @keyframes paso{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
 @media(max-width:560px){
   main{padding:24px 12px 90px}
-  .carta{padding:30px 16px 18px}
-  .mensaje{font-size:22px}
+  .carta{padding:30px 18px 20px}
+  .mensaje{font-size:16px}
+  .firma{font-size:18px}
   .parada,.parada.der{flex-direction:column;text-align:center;gap:10px}
   .medalla{width:150px;height:150px}
   .grilla{grid-template-columns:1fr}
@@ -408,13 +410,18 @@ function soltarVaquitas() {
   })(0);
 }
 
-/* ---------- Texto escrito a mano ---------- */
-function escribir() {
-  const el = $('mensaje'), cs = Array.from(CONFIG.mensaje); let i = 0, timer;
-  el.textContent = ''; el.classList.add('escribiendo');
-  const fin = () => { clearInterval(timer); el.textContent = CONFIG.mensaje; el.classList.remove('escribiendo'); $('firma').classList.add('ver'); };
-  timer = setInterval(() => { el.textContent += cs[i++]; if (i >= cs.length) fin(); }, 34);
-  $('carta').onclick = fin;
+/* ---------- Carta que aparece de a poco ---------- */
+function mostrarCarta() {
+  const el = $('mensaje'), lineas = CONFIG.mensaje.split('\n');
+  el.innerHTML = '';
+  lineas.forEach((l, i) => {
+    const s = document.createElement('span');
+    s.className = 'linea'; s.style.animationDelay = (.4 + i * .8) + 's'; s.textContent = l;
+    el.appendChild(s);
+  });
+  const fin = () => { el.classList.add('ya'); $('firma').classList.add('ver'); };
+  const t = setTimeout(fin, (.4 + lineas.length * .8 + .9) * 1000);
+  $('carta').onclick = () => { clearTimeout(t); fin(); };
 }
 
 /* ---------- Broma de la PS5 ---------- */
@@ -510,7 +517,7 @@ $('sobre').onclick = () => {
     $('intro').classList.add('oculto');
     $('app').hidden = false;
     $('musica').hidden = false;
-    mapa(); confeti(); escribir(); soltarVaquitas();
+    mapa(); confeti(); mostrarCarta(); soltarVaquitas();
     setTimeout(tocarMusica, 2500);
   }, 800);
 };
