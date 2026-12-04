@@ -25,7 +25,7 @@ main{position:relative;z-index:2;max-width:920px;margin:0 auto;padding:32px 16px
 .carta{position:relative;overflow:hidden;background:var(--crema);border-radius:16px;padding:34px 22px 22px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:aparecer .8s both;cursor:pointer}
 .carta::before{content:'';position:absolute;top:0;left:0;right:0;height:10px;background:repeating-linear-gradient(45deg,var(--rojo) 0 12px,#fff 12px 24px)}
 h1{font-family:'Mountains of Christmas',cursive;color:var(--rojo);font-size:clamp(34px,9vw,52px);text-align:center;line-height:1.1}
-.mensaje{font-family:Caveat,cursive;font-size:25px;line-height:1.35;white-space:pre-line;text-align:center;margin:14px 0 8px;min-height:9em;color:#2b2b2b}
+.mensaje{font-family:Caveat,cursive;font-size:25px;line-height:1.35;white-space:pre-line;text-align:center;margin:14px 0 8px;min-height:10em;color:#2b2b2b}
 .escribiendo::after{content:'|';animation:parpadeo .8s steps(1) infinite;color:var(--rojo)}
 @keyframes parpadeo{50%{opacity:0}}
 .firma{text-align:right;font-family:Caveat,cursive;font-size:28px;color:var(--verde);opacity:0;transition:opacity .8s}
@@ -34,9 +34,9 @@ h1{font-family:'Mountains of Christmas',cursive;color:var(--rojo);font-size:clam
 .inicio{text-align:center;color:#fff;opacity:.8;font-size:14px;margin:30px 0 6px}
 .parada{display:flex;align-items:center;gap:16px;margin:10px 0 18px;color:#fff}
 .parada.der{flex-direction:row-reverse;text-align:right}
-.medalla{flex:none;width:140px;height:140px;border-radius:50%;background:var(--crema);border:5px solid #9aa3ad;display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.medalla{position:relative;flex:none;width:140px;height:140px;border-radius:50%;background:var(--crema);border:5px solid #9aa3ad;display:grid;place-items:center;overflow:hidden;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0);box-shadow:0 8px 20px rgba(0,0,0,.4)}
 .medalla svg{width:94%;height:94%}
-.medalla img{width:100%;height:100%;object-fit:cover;display:block}
+.medalla img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .n2 .medalla{border-color:var(--verde)}
 .n3 .medalla{border-color:var(--dorado);animation:brillo 2s ease-in-out infinite}
 @keyframes brillo{50%{box-shadow:0 0 34px 8px rgba(212,165,55,.75)}}
@@ -63,8 +63,8 @@ h1{font-family:'Mountains of Christmas',cursive;color:var(--rojo);font-size:clam
 .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .card{background:var(--crema);border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.35);display:flex;flex-direction:column;animation:aparecer .5s both}
 @keyframes aparecer{from{opacity:0;transform:translateY(20px)}}
-.foto{position:relative;aspect-ratio:4/3;background:#fff;display:grid;place-items:center;font-size:64px}
-.foto img{width:100%;height:100%;object-fit:contain;padding:10px}
+.foto{position:relative;overflow:hidden;aspect-ratio:4/3;background:#fff;display:grid;place-items:center;font-size:64px}
+.foto img{width:100%;height:100%;max-width:100%;object-fit:contain;padding:10px;display:block}
 .lazo{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 44%,var(--dorado) 44% 56%,transparent 56%),rgba(179,32,42,.9);color:#fff;display:none;place-items:center;text-align:center;font-family:'Mountains of Christmas',cursive;font-size:26px;text-shadow:0 2px 4px rgba(0,0,0,.5)}
 .card.elegido .lazo{display:grid;animation:aparecer .4s}
 .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -81,7 +81,23 @@ h1{font-family:'Mountains of Christmas',cursive;color:var(--rojo);font-size:clam
 .elegir{background:var(--verde)}
 .musica{position:fixed;right:16px;bottom:16px;z-index:15;width:54px;height:54px;border-radius:50%;border:2px solid var(--dorado);background:var(--rojo);font-size:24px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 footer{text-align:center;color:#fff;opacity:.7;margin-top:40px;font-size:14px}
-@media(max-width:480px){.medalla{width:116px;height:116px}}
+.gato{position:fixed;left:0;top:0;width:86px;z-index:6;pointer-events:none;will-change:transform;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.gato svg{width:100%;height:auto;display:block}
+.gato .cola{transform-origin:26px 44px;animation:cola 1.6s ease-in-out infinite}
+@keyframes cola{50%{transform:rotate(14deg)}}
+.gato .pata{transform-box:fill-box;transform-origin:50% 0;animation:paso .55s ease-in-out infinite alternate}
+.gato .p2,.gato .p3{animation-direction:alternate-reverse}
+.gato.rapido .pata{animation-duration:.22s}
+@keyframes paso{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+@media(max-width:560px){
+  main{padding:24px 12px 90px}
+  .carta{padding:30px 16px 18px}
+  .mensaje{font-size:22px}
+  .parada,.parada.der{flex-direction:column;text-align:center;gap:10px}
+  .medalla{width:150px;height:150px}
+  .grilla{grid-template-columns:1fr}
+  .gato{width:68px}
+}
 </style>
 </head>
 <body>
@@ -111,12 +127,12 @@ footer{text-align:center;color:#fff;opacity:.7;margin-top:40px;font-size:14px}
 const CONFIG = {
   para: 'Para Juli Noel 💌',
   titulo: 'Querida Juli Noel:',
-  mensaje: `Este año me porté (casi) siempre bien 😇
-Te armé un menú de sugerencias por niveles: del Papá Noel Humilde al Papá Noel Maradona Master Gold Edition 💪
-Ojo, no es una lista de compras. Es para que elijas uno y listo.
-Nadie espera que compres todo (el Maradona un poquito sí, pero no le des bola).
-Y si no elegís nada de acá, igual sos mi regalo favorito ❤️`,
-  firma: 'Con amor (y cero presión), Bruno 🎅'
+  mensaje: `Gracias por este año hermoso: por nuestra casita, por las vaquitas y por todos los proyectos que se vienen (sí, incluso el terrenito en la loma del orto 🏡).
+Gracias por acompañarme siempre y por hacerme reír todos los días.
+Acá abajo te dejo algunas ideas, pero el mejor regalo ya lo tengo: sos vos ❤️
+Para la cocina no hace falta nada, despreocupate: ya tengo (casi) todo para cocinarte toda la vida (mientras vos sigas lavando los platos 😇).
+Y no te olvides de las vaquitas, que también se merecen su regalito 🐄🐾`,
+  firma: 'Con todo mi amor, Bruno 🎅'
 };
 
 /* Volumen de la música de fondo: 0 = muda, 0.02 = muy bajita */
@@ -135,6 +151,12 @@ const BROMA = {
   desaparecer: 8500
 };
 
+/* Las vaquitas: colores de cada una */
+const VAQUITAS = [
+  { pelo:'#8b8e92', rayas:'#5c6064', claro:'#f5f5f2', ojos:'#a9c96a', patas:'#f5f5f2', alto:.24, vel:.9, inicio:0 },
+  { pelo:'#e3923e', rayas:'#b4651f', claro:'#f7e3c6', ojos:'#cfc66a', patas:'#e3923e', puntaCola:'#f7e3c6', alto:.7, vel:.75, inicio:520 }
+];
+
 const SANTA1 = `<svg viewBox='0 0 120 140' xmlns='http://www.w3.org/2000/svg'><ellipse cx='60' cy='134' rx='28' ry='4' fill='rgba(0,0,0,.15)'/><rect x='49' y='104' width='8' height='26' fill='#b3202a'/><rect x='63' y='104' width='8' height='26' fill='#b3202a'/><rect x='64' y='113' width='6' height='6' fill='#6b8e4e'/><ellipse cx='52' cy='131' rx='7' ry='3.5' fill='#3a2a1a'/><ellipse cx='68' cy='131' rx='7' ry='3.5' fill='#3a2a1a'/><path d='M46 74 L36 98' stroke='#b3202a' stroke-width='7' stroke-linecap='round'/><path d='M74 74 L84 96' stroke='#b3202a' stroke-width='7' stroke-linecap='round'/><rect x='45' y='68' width='30' height='40' rx='9' fill='#b3202a'/><rect x='45' y='92' width='30' height='5' fill='#3a2a1a'/><rect x='57' y='92' width='6' height='5' fill='#9a9a9a'/><rect x='49' y='74' width='9' height='9' fill='#6b8e4e' stroke='#fff' stroke-width='1' stroke-dasharray='2 2'/><circle cx='36' cy='99' r='4' fill='#f3c7a0'/><path d='M83 98 q-7 3 -5 13 q8 5 15 0 q1 -10 -6 -13z' fill='#a07850'/><circle cx='86' cy='107' r='1.6' fill='#5a3e22'/><circle cx='60' cy='50' r='16' fill='#f3c7a0'/><path d='M45 52 q2 13 8 15 l2 -4 l3 5 l2 -4 l3 5 l2 -4 l3 3 q5 -6 6 -16 q-6 6 -15 6 q-9 0 -14 -6z' fill='#f4f4f4'/><path d='M53 57 q7 -3 14 0' stroke='#e0e0e0' stroke-width='3' fill='none' stroke-linecap='round'/><circle cx='54' cy='48' r='1.7' fill='#2b2b2b'/><circle cx='66' cy='48' r='1.7' fill='#2b2b2b'/><path d='M50 45 L56 42 M70 45 L64 42' stroke='#bbb' stroke-width='1.6' stroke-linecap='round'/><path d='M45 40 Q55 14 72 22 Q84 30 85 50 Q79 35 70 32 Q74 36 75 40 Z' fill='#b3202a'/><rect x='42' y='37' width='36' height='7' rx='3.5' fill='#f4f4f4'/><circle cx='85' cy='51' r='4.5' fill='#ddd'/></svg>`;
 
 const SANTA2 = `<svg viewBox='0 0 120 140' xmlns='http://www.w3.org/2000/svg'><ellipse cx='60' cy='135' rx='32' ry='4' fill='rgba(0,0,0,.15)'/><ellipse cx='88' cy='80' rx='16' ry='20' fill='#a07850'/><path d='M80 62 q8 4 16 0' stroke='#5a3e22' stroke-width='3' fill='none'/><rect x='45' y='104' width='11' height='22' fill='#b3202a'/><rect x='64' y='104' width='11' height='22' fill='#b3202a'/><rect x='42' y='123' width='16' height='10' rx='3' fill='#1d1d1d'/><rect x='62' y='123' width='16' height='10' rx='3' fill='#1d1d1d'/><path d='M41 76 L31 100' stroke='#b3202a' stroke-width='10' stroke-linecap='round'/><path d='M79 76 L94 64' stroke='#b3202a' stroke-width='10' stroke-linecap='round'/><rect x='38' y='66' width='44' height='46' rx='14' fill='#b3202a'/><rect x='57' y='66' width='6' height='40' fill='#f4f4f4'/><rect x='38' y='104' width='44' height='8' rx='4' fill='#f4f4f4'/><rect x='38' y='88' width='44' height='7' fill='#1d1d1d'/><rect x='54' y='86' width='12' height='11' rx='2' fill='none' stroke='#d4a537' stroke-width='3'/><circle cx='31' cy='102' r='5' fill='#1d1d1d'/><circle cx='96' cy='60' r='6' fill='#f3c7a0'/><rect x='94' y='47' width='4.5' height='11' rx='2.2' fill='#f3c7a0'/><circle cx='60' cy='48' r='17' fill='#f3c7a0'/><path d='M42 50 Q44 77 60 79 Q76 77 78 50 Q70 60 60 60 Q50 60 42 50Z' fill='#f4f4f4'/><path d='M50 58 Q55 54 60 57 Q65 54 70 58 Q65 61 60 59 Q55 61 50 58Z' fill='#e4e4e4'/><path d='M56 64 Q61 67 66 62' stroke='#7a3b2e' stroke-width='2' fill='none' stroke-linecap='round'/><rect x='46' y='41' width='12' height='7' rx='3' fill='#111'/><rect x='62' y='41' width='12' height='7' rx='3' fill='#111'/><path d='M58 43 h4' stroke='#111' stroke-width='2'/><path d='M48 43 l3 0' stroke='#fff' stroke-width='1.2' opacity='.7'/><g transform='rotate(-14 60 34)'><path d='M43 38 Q50 10 74 15 Q86 22 80 38Z' fill='#b3202a'/><rect x='41' y='34' width='40' height='8' rx='4' fill='#f4f4f4'/><circle cx='76' cy='14' r='5' fill='#f4f4f4'/></g><path d='M104 30 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z' fill='#d4a537'/></svg>`;
@@ -142,14 +164,14 @@ const SANTA2 = `<svg viewBox='0 0 120 140' xmlns='http://www.w3.org/2000/svg'><e
 const SANTA3 = `<svg viewBox='0 0 120 140' xmlns='http://www.w3.org/2000/svg'><circle cx='60' cy='72' r='56' fill='#d4a537' opacity='.18'/><ellipse cx='60' cy='136' rx='34' ry='4' fill='rgba(0,0,0,.15)'/><rect x='40' y='108' width='16' height='20' fill='#b3202a'/><rect x='64' y='108' width='16' height='20' fill='#b3202a'/><rect x='37' y='125' width='21' height='9' rx='3' fill='#1d1d1d'/><rect x='62' y='125' width='21' height='9' rx='3' fill='#1d1d1d'/><path d='M28 70 L10 77' stroke='#f0b98d' stroke-width='16' stroke-linecap='round'/><path d='M10 77 L14 47' stroke='#f0b98d' stroke-width='13' stroke-linecap='round'/><circle cx='18' cy='67' r='9' fill='#f0b98d'/><circle cx='14' cy='42' r='8' fill='#f0b98d'/><path d='M92 70 L110 77' stroke='#f0b98d' stroke-width='16' stroke-linecap='round'/><path d='M110 77 L106 47' stroke='#f0b98d' stroke-width='13' stroke-linecap='round'/><circle cx='102' cy='67' r='9' fill='#f0b98d'/><circle cx='106' cy='42' r='8' fill='#f0b98d'/><path d='M22 64 L98 64 L80 112 L40 112Z' fill='#f0b98d'/><path d='M34 64 L86 64 L78 112 L42 112Z' fill='#b3202a'/><path d='M47 64 L60 84 L73 64' stroke='#f4f4f4' stroke-width='5' fill='none'/><path d='M50 92 h20 M51 99 h18 M60 88 v18' stroke='#7e141c' stroke-width='2'/><rect x='40' y='104' width='40' height='8' fill='#1d1d1d'/><rect x='52' y='101' width='16' height='13' rx='2' fill='#d4a537'/><rect x='50' y='54' width='20' height='13' fill='#f0b98d'/><rect x='44' y='26' width='32' height='34' rx='10' fill='#f0b98d'/><path d='M43 44 L43 58 Q46 73 60 75 Q74 73 77 58 L77 44 Q70 55 60 55 Q50 55 43 44Z' fill='#f4f4f4'/><path d='M50 56 Q55 52 60 55 Q65 52 70 56 Q65 59 60 57 Q55 59 50 56Z' fill='#e4e4e4'/><path d='M55 62 Q60 66 66 61' stroke='#7a3b2e' stroke-width='2' fill='none' stroke-linecap='round'/><path d='M44 37 h32 v6 q-4 4 -10 2 l-6 -3 l-6 3 q-6 2 -10 -2z' fill='#111'/><path d='M47 39 l6 0' stroke='#fff' stroke-width='1.2' opacity='.7'/><path d='M42 30 Q52 4 74 11 Q84 17 78 30Z' fill='#b3202a'/><rect x='40' y='26' width='40' height='8' rx='4' fill='#f4f4f4'/><circle cx='74' cy='10' r='5' fill='#f4f4f4'/><path d='M100 18 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z' fill='#d4a537'/><path d='M20 16 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5z' fill='#d4a537'/><path d='M104 98 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5z' fill='#d4a537'/></svg>`;
 
 /* foto: archivo subido al repositorio. Si no existe, se muestra el dibujo.
-   enfoque: dónde está Papá Noel en la foto (horizontal vertical). zoom: cuánto acercar. */
+   enfoque: dónde está Papá Noel en la foto (horizontal vertical). */
 const NIVELES = [
   { n:1, nombre:'Papá Noel Humilde', lema:'El aguinaldo todavía no llegó, pero el amor sí.', svg:SANTA1,
-    foto:'nivel1.jpg', enfoque:'70% 35%', zoom:1.3 },
+    foto:'nivel1.jpg', enfoque:'68% 30%' },
   { n:2, nombre:'Papá Noel Original', lema:'Cobró el aguinaldo y se le nota.', svg:SANTA2,
-    foto:'nivel2.jpg', enfoque:'42% 25%', zoom:1.9 },
+    foto:'nivel2.jpg', enfoque:'40% 20%' },
   { n:3, nombre:'Papá Noel Maradona Master Gold Edition', lema:'Modo leyenda. Solo para valientes.', svg:SANTA3,
-    foto:'nivel3.jpg', enfoque:'78% 35%', zoom:1.4 }
+    foto:'nivel3.jpg', enfoque:'80% 30%' }
 ];
 
 const REGALOS = [
@@ -174,7 +196,7 @@ const REGALOS = [
   { nivel:2, nombre:'Tabla end grain',
     descripcion:'Tabla de cortar de madera con la veta a la vista (de testa).',
     emoji:'🪵',
-    pista:'No hace falta que sea muy grande. Buscá tabla end grain o tabla de testa.',
+    pista:'La única excepción de la cocina: esta sí vale 😉 No hace falta que sea muy grande.',
     busqueda:'tabla end grain madera' },
 
   { nivel:3, nombre:'Remera adidas Trifolio Essentials Oversize',
@@ -336,12 +358,62 @@ function confeti() {
   })();
 }
 
+/* ---------- Las vaquitas caminando ---------- */
+function dibujoGata(v) {
+  return `<svg viewBox='0 0 120 84' xmlns='http://www.w3.org/2000/svg'>
+    <g class='cola'><path d='M26 44 C10 40 4 24 12 10' stroke='${v.pelo}' stroke-width='7' fill='none' stroke-linecap='round'/>
+      <path d='M9 32 l6 -1 M7 23 l6 0 M9 15 l5 1' stroke='${v.rayas}' stroke-width='3' stroke-linecap='round'/>
+      ${v.puntaCola ? `<circle cx='12' cy='10' r='3.6' fill='${v.puntaCola}'/>` : ''}</g>
+    <g class='pata p2'><rect x='40' y='52' width='8' height='24' rx='4' fill='${v.rayas}'/><ellipse cx='44' cy='76' rx='5' ry='3' fill='${v.patas}'/></g>
+    <g class='pata p4'><rect x='78' y='52' width='8' height='24' rx='4' fill='${v.rayas}'/><ellipse cx='82' cy='76' rx='5' ry='3' fill='${v.patas}'/></g>
+    <ellipse cx='55' cy='48' rx='32' ry='17' fill='${v.pelo}'/>
+    <path d='M36 37 q2 6 0 12 M45 33 q3 8 0 16 M55 32 q3 9 0 18 M65 33 q3 8 0 15' stroke='${v.rayas}' stroke-width='3.5' fill='none' stroke-linecap='round'/>
+    <ellipse cx='77' cy='55' rx='10' ry='9' fill='${v.claro}'/>
+    <g class='pata p1'><rect x='30' y='54' width='8' height='22' rx='4' fill='${v.pelo}'/><ellipse cx='34' cy='76' rx='5.5' ry='3.2' fill='${v.patas}'/></g>
+    <g class='pata p3'><rect x='68' y='54' width='8' height='22' rx='4' fill='${v.pelo}'/><ellipse cx='72' cy='76' rx='5.5' ry='3.2' fill='${v.patas}'/></g>
+    <path d='M82 27 L84 9 L94 22Z' fill='${v.pelo}'/><path d='M85 24 L86 14 L91 21Z' fill='#e8a3a0'/>
+    <path d='M96 21 L105 7 L107 25Z' fill='${v.pelo}'/><path d='M99 21 L104 12 L105 22Z' fill='#e8a3a0'/>
+    <circle cx='94' cy='33' r='15' fill='${v.pelo}'/>
+    <path d='M90 20 v6 M95 19 v7 M100 20 v6' stroke='${v.rayas}' stroke-width='2' stroke-linecap='round'/>
+    <ellipse cx='101' cy='40' rx='7.5' ry='5.5' fill='${v.claro}'/>
+    <ellipse cx='89' cy='31' rx='2.8' ry='3.4' fill='${v.ojos}'/><ellipse cx='89.4' cy='31' rx='.9' ry='2.8' fill='#222'/>
+    <ellipse cx='99' cy='30.5' rx='3.2' ry='3.6' fill='${v.ojos}'/><ellipse cx='99.6' cy='30.5' rx='1' ry='3' fill='#222'/>
+    <path d='M104.5 35.5 l3.5 0 l-1.7 2.6z' fill='#e8908f'/>
+    <path d='M104 40 l13 -2 M104 42 l13 2' stroke='#fff' stroke-width='.8' opacity='.85'/>
+  </svg>`;
+}
+function soltarVaquitas() {
+  const gatas = VAQUITAS.map(v => {
+    const el = document.createElement('div');
+    el.className = 'gato'; el.innerHTML = dibujoGata(v);
+    document.body.appendChild(el);
+    return { el, v, d: v.inicio };
+  });
+  let ultimo = scrollY;
+  (function mover(t) {
+    const ancho = gatas[0].el.offsetWidth || 80;
+    const W = Math.max(innerWidth - ancho, 1);
+    const delta = Math.abs(scrollY - ultimo); ultimo = scrollY;
+    const rapido = delta > 1;
+    gatas.forEach((g, k) => {
+      g.d += (delta * 1.1 + .45) * g.v.vel;
+      const p = g.d % (2 * W);
+      const x = p < W ? p : 2 * W - p;
+      const dir = p < W ? 1 : -1;
+      const y = innerHeight * g.v.alto + Math.sin(t / (rapido ? 90 : 220) + k * 2) * 3;
+      g.el.style.transform = `translate(${x}px,${y}px) scaleX(${dir})`;
+      g.el.classList.toggle('rapido', rapido);
+    });
+    requestAnimationFrame(mover);
+  })(0);
+}
+
 /* ---------- Texto escrito a mano ---------- */
 function escribir() {
   const el = $('mensaje'), cs = Array.from(CONFIG.mensaje); let i = 0, timer;
   el.textContent = ''; el.classList.add('escribiendo');
   const fin = () => { clearInterval(timer); el.textContent = CONFIG.mensaje; el.classList.remove('escribiendo'); $('firma').classList.add('ver'); };
-  timer = setInterval(() => { el.textContent += cs[i++]; if (i >= cs.length) fin(); }, 38);
+  timer = setInterval(() => { el.textContent += cs[i++]; if (i >= cs.length) fin(); }, 34);
   $('carta').onclick = fin;
 }
 
@@ -415,7 +487,7 @@ function mapa() {
     const sec = document.createElement('section');
     sec.className = 'nivel n' + nv.n;
     const medalla = nv.foto
-      ? `<img src='${nv.foto}' alt='${nv.nombre}' style='object-position:${nv.enfoque || '50% 50%'};transform:scale(${nv.zoom || 1});transform-origin:${nv.enfoque || '50% 50%'}'>`
+      ? `<img src='${nv.foto}' alt='${nv.nombre}' style='object-position:${nv.enfoque || '50% 50%'}'>`
       : nv.svg;
     sec.innerHTML = `<div class='parada ${k % 2 ? 'der' : ''}'><div class='medalla'>${medalla}</div><div><span class='chip'>Nivel ${nv.n}</span><h2>${nv.nombre}</h2><p>${nv.lema}</p></div></div>${ultimo ? htmlBroma() : ''}<div class='grilla${ultimo ? ' oculta' : ''}'></div>`;
     const im = sec.querySelector('.medalla img');
@@ -438,7 +510,7 @@ $('sobre').onclick = () => {
     $('intro').classList.add('oculto');
     $('app').hidden = false;
     $('musica').hidden = false;
-    mapa(); confeti(); escribir();
+    mapa(); confeti(); escribir(); soltarVaquitas();
     setTimeout(tocarMusica, 2500);
   }, 800);
 };
