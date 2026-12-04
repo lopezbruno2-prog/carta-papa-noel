@@ -48,6 +48,11 @@ h1{font-family:'Mountains of Christmas',cursive;color:var(--rojo);font-size:clam
 .parada p{opacity:.8;font-size:14px}
 .camino{display:block;width:100%;height:90px;margin:14px 0 4px}
 .meta{margin:34px auto 0;text-align:center;color:#fff;background:rgba(212,165,55,.15);border:2px dashed var(--dorado);border-radius:14px;padding:14px;max-width:440px;font-weight:700}
+.candado{display:block;width:100%;max-width:420px;margin:0 auto;background:linear-gradient(145deg,#2b2b33,#111118);border:3px dashed var(--dorado);border-radius:16px;padding:26px 20px;text-align:center;color:#fff;cursor:pointer;font-family:Nunito,sans-serif;animation:brillo 2s ease-in-out infinite}
+.candado .icono{font-size:58px;line-height:1.1;animation:sacudir 2.4s ease-in-out infinite}
+@keyframes sacudir{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-12deg)}88%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}96%{transform:rotate(6deg)}}
+.candado b{display:block;font-family:'Mountains of Christmas',cursive;font-size:32px;color:var(--dorado);margin:6px 0 4px}
+.candado span{display:inline-block;margin-top:6px;background:var(--dorado);color:var(--noche);font-weight:900;font-size:15px;padding:10px 18px;border-radius:999px}
 .broma{position:relative;overflow:hidden;max-width:420px;margin:0 auto;background:var(--crema);border:3px solid var(--dorado);border-radius:16px;padding:22px 20px 24px;text-align:center;box-shadow:0 0 30px rgba(212,165,55,.5);animation:aparecer .5s both}
 .broma .ps{font-size:84px;line-height:1.1;animation:latido 1s ease-in-out infinite}
 @keyframes latido{50%{transform:scale(1.12)}}
@@ -60,7 +65,8 @@ h1{font-family:'Mountains of Christmas',cursive;color:var(--rojo);font-size:clam
 .broma.revelada .ps{animation:none}
 .broma.chau{animation:chau .6s forwards}
 @keyframes chau{to{opacity:0;transform:scale(.7) rotate(6deg)}}
-.ahora-si{color:#fff;text-align:center;font-family:Caveat,cursive;font-size:28px;margin:0 0 14px;animation:aparecer .5s both}
+.revelado{animation:aparecer .7s both}
+.ahora-si{color:#fff;text-align:center;font-family:Caveat,cursive;font-size:30px;margin:0 0 14px}
 .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .card{background:var(--crema);border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.35);display:flex;flex-direction:column;animation:aparecer .5s both}
 @keyframes aparecer{from{opacity:0;transform:translateY(20px)}}
@@ -141,14 +147,17 @@ Y no te olvides de las vaquitas, que también se merecen su regalito 🐄🐾`,
 const VOLUMEN_MUSICA = 0.012;
 
 const BROMA = {
+  candado: '🔒',
+  candadoTitulo: 'Nivel 3 bloqueado',
+  candadoBoton: 'Tocá para desbloquear el nivel Maradona',
   emoji: '🎮',
   etiqueta: 'Pedido oficial',
   nombre: 'PlayStation 5',
   texto: 'Con dos joysticks y un par de juegos. Es lo único que pido, en serio.',
   precio: 'Precio: un riñón y medio aguinaldo',
   sello: '😂 ES BROMA',
-  despues: 'Bueno, ahora sí, los pedidos de verdad 👇',
-  /* tiempos en milisegundos */
+  despues: 'Bueno, ahora sí, el último nivel 👇',
+  /* tiempos en milisegundos, contados desde que toca el candado */
   revelar: 5000,
   desaparecer: 8500
 };
@@ -424,29 +433,25 @@ function mostrarCarta() {
   $('carta').onclick = () => { clearTimeout(t); fin(); };
 }
 
-/* ---------- Broma de la PS5 ---------- */
+/* ---------- Nivel bloqueado + broma de la PS5 ---------- */
 function htmlBroma() {
-  return `<div class='broma'><div class='ps'>${BROMA.emoji}</div><span class='chip'>${BROMA.etiqueta}</span><h3>${BROMA.nombre}</h3><p>${BROMA.texto}</p><p class='precio'>${BROMA.precio}</p><div class='sello-broma'><span>${BROMA.sello}</span></div></div><p class='ahora-si oculta'>${BROMA.despues}</p>`;
+  return `<button class='candado' type='button'><div class='icono'>${BROMA.candado}</div><b>${BROMA.candadoTitulo}</b><span>${BROMA.candadoBoton}</span></button>
+    <div class='broma oculta'><div class='ps'>${BROMA.emoji}</div><span class='chip'>${BROMA.etiqueta}</span><h3>${BROMA.nombre}</h3><p>${BROMA.texto}</p><p class='precio'>${BROMA.precio}</p><div class='sello-broma'><span>${BROMA.sello}</span></div></div>`;
 }
 function prepararBroma(sec) {
-  const b = sec.querySelector('.broma');
-  let hecho = false;
-  const lanzar = () => {
-    if (hecho) return; hecho = true;
-    volumenMusica(.15); fanfarria();
+  const c = sec.querySelector('.candado'), b = sec.querySelector('.broma'), rev = sec.querySelector('.revelado');
+  c.onclick = () => {
+    c.remove();
+    b.classList.remove('oculta');
+    volumenMusica(.15); fanfarria(); confeti();
     setTimeout(() => { b.classList.add('revelada'); trombon(); }, BROMA.revelar);
     setTimeout(() => b.classList.add('chau'), BROMA.desaparecer);
     setTimeout(() => {
       b.remove();
-      sec.querySelector('.ahora-si').classList.remove('oculta');
-      sec.querySelector('.grilla').classList.remove('oculta');
+      rev.classList.remove('oculta');
       sonidoElegir(); volumenMusica(1);
     }, BROMA.desaparecer + 600);
   };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); lanzar(); } }, { threshold: .6 });
-    io.observe(b);
-  } else lanzar();
 }
 
 /* ---------- Mapa de niveles ---------- */
@@ -496,7 +501,10 @@ function mapa() {
     const medalla = nv.foto
       ? `<img src='${nv.foto}' alt='${nv.nombre}' style='object-position:${nv.enfoque || '50% 50%'}'>`
       : nv.svg;
-    sec.innerHTML = `<div class='parada ${k % 2 ? 'der' : ''}'><div class='medalla'>${medalla}</div><div><span class='chip'>Nivel ${nv.n}</span><h2>${nv.nombre}</h2><p>${nv.lema}</p></div></div>${ultimo ? htmlBroma() : ''}<div class='grilla${ultimo ? ' oculta' : ''}'></div>`;
+    const parada = `<div class='parada ${k % 2 ? 'der' : ''}'><div class='medalla'>${medalla}</div><div><span class='chip'>Nivel ${nv.n}</span><h2>${nv.nombre}</h2><p>${nv.lema}</p></div></div>`;
+    sec.innerHTML = ultimo
+      ? `${htmlBroma()}<div class='revelado oculta'><p class='ahora-si'>${BROMA.despues}</p>${parada}<div class='grilla'></div></div>`
+      : `${parada}<div class='grilla'></div>`;
     const im = sec.querySelector('.medalla img');
     if (im) im.onerror = () => { im.parentNode.innerHTML = nv.svg; };
     const g = sec.querySelector('.grilla');
