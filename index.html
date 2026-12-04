@@ -5,6 +5,7 @@
 <meta name='viewport' content='width=device-width, initial-scale=1'>
 <title>Carta para Juli Noel 🎅</title>
 <link href='https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:ital,wght@0,400;0,700;0,900;1,700&family=Caveat:wght@600&display=swap' rel='stylesheet'>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js' defer></script>
 <style>
 :root{--rojo:#b3202a;--verde:#1f5e3b;--crema:#fff8ec;--dorado:#d4a537;--noche:#0e1a2b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -84,8 +85,16 @@ h1{font-family:'Mountains of Christmas',cursive;color:var(--rojo);font-size:clam
 .botones{display:flex;gap:8px;margin-top:auto;padding-top:8px}
 .btn{flex:1;text-align:center;padding:11px;border-radius:10px;font:700 14px Nunito,sans-serif;text-decoration:none;border:none;cursor:pointer;color:#fff}
 .ver{background:var(--rojo)}
-.buscar{background:var(--dorado);color:var(--noche)}
 .elegir{background:var(--verde)}
+.resumen{margin:30px auto 0;max-width:520px;background:var(--crema);border-radius:16px;padding:24px 20px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.resumen h2{font-family:'Mountains of Christmas',cursive;color:var(--rojo);font-size:34px;text-align:center;line-height:1.1}
+.resumen .sub{text-align:center;color:#666;font-size:14px;margin:4px 0 10px}
+.resumen .vacio{text-align:center;color:#777;font-size:14px;padding:10px 0}
+.resumen ul{list-style:none;margin:8px 0 12px}
+.resumen li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed #e0d3b8;font-size:15px}
+.resumen li a{color:var(--verde);font-weight:700;white-space:nowrap;text-decoration:none}
+.pdf{display:block;width:100%;background:var(--rojo);padding:13px;font-size:15px}
+.pdf:disabled{opacity:.45;cursor:default}
 .musica{position:fixed;right:16px;bottom:16px;z-index:15;width:54px;height:54px;border-radius:50%;border:2px solid var(--dorado);background:var(--rojo);font-size:24px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 footer{text-align:center;color:#fff;opacity:.7;margin-top:40px;font-size:14px}
 .gato{position:fixed;left:0;top:0;width:86px;z-index:6;pointer-events:none;will-change:transform;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
@@ -262,6 +271,8 @@ $('firma').textContent = CONFIG.firma;
 let elegidos = [];
 try { elegidos = JSON.parse(localStorage.getItem('elegidosJuli') || '[]'); } catch(e) {}
 const guardar = () => { try { localStorage.setItem('elegidosJuli', JSON.stringify(elegidos)); } catch(e) {} };
+const buscarEnGoogle = r => 'https://www.google.com/search?q=' + encodeURIComponent(r.busqueda || r.nombre);
+const sinEmojis = t => (t || '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
 
 /* ---------- Sonido (todo sintetizado, sin archivos) ---------- */
 let AC = null, master = null, musicaGain = null, musicaOn = true;
@@ -462,13 +473,61 @@ function prepararBroma(sec) {
   };
 }
 
+/* ---------- Lista final y PDF ---------- */
+function listaElegida() {
+  return elegidos.slice().sort((a, b) => a - b).map(i => REGALOS[i]).filter(Boolean);
+}
+function pintarResumen() {
+  const caja = $('lista'), boton = $('pdf');
+  if (!caja) return;
+  const lista = listaElegida();
+  if (!lista.length) {
+    caja.innerHTML = `<p class='vacio'>Todavía no agregaste nada. Tocá “Agregar” o “Elige Juli” en los regalos que te gusten.</p>`;
+    boton.disabled = true;
+    return;
+  }
+  caja.innerHTML = '<ul>' + lista.map(r => `<li><span>${r.emoji || '🎁'} ${r.nombre}</span><a href='${r.link || buscarEnGoogle(r)}' target='_blank' rel='noopener'>${r.link ? 'Ver' : 'Buscar'} ↗</a></li>`).join('') + '</ul>';
+  boton.disabled = false;
+}
+function descargarPDF() {
+  const lista = listaElegida();
+  if (!lista.length) return;
+  if (!window.jspdf) { alert('No se pudo generar el PDF. Probá de nuevo en unos segundos.'); return; }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const X = 20, ANCHO = 170;
+  let y = 24;
+  doc.setFillColor(179, 32, 42); doc.rect(0, 0, 210, 8, 'F');
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(24); doc.setTextColor(179, 32, 42);
+  doc.text('Lista de Juli Noel', X, y); y += 8;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(110, 110, 110);
+  doc.text('Los regalos que elegiste para Bruno - Navidad 2026', X, y); y += 12;
+  lista.forEach((r, k) => {
+    const pista = r.pista ? doc.splitTextToSize('Pista: ' + sinEmojis(r.pista), ANCHO) : [];
+    const alto = 20 + pista.length * 5;
+    if (y + alto > 280) { doc.addPage(); y = 20; }
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(43, 43, 43);
+    doc.text(`${k + 1}. ${sinEmojis(r.nombre)}`, X, y); y += 6;
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(110, 110, 110);
+    doc.text(`Nivel ${r.nivel}${r.precio ? '   |   ' + r.precio : ''}`, X, y); y += 5.5;
+    if (pista.length) { doc.setTextColor(70, 70, 70); doc.text(pista, X, y); y += pista.length * 5; }
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(31, 94, 59);
+    const texto = r.link ? 'Ver el producto >' : 'Buscar en Google >';
+    doc.textWithLink(texto, X, y + 1, { url: r.link || buscarEnGoogle(r) }); y += 7;
+    doc.setDrawColor(224, 211, 184); doc.line(X, y, X + ANCHO, y); y += 8;
+  });
+  if (y > 265) { doc.addPage(); y = 24; }
+  doc.setFont('helvetica', 'italic'); doc.setFontSize(11); doc.setTextColor(179, 32, 42);
+  doc.text('Gracias, Juli Noel. Con todo mi amor, Bruno.', X, y + 4);
+  doc.save('lista-juli-noel.pdf');
+}
+
 /* ---------- Mapa de niveles ---------- */
 function tarjeta(r, i) {
   const card = document.createElement('article');
   const elegido = () => elegidos.includes(i);
   card.className = 'card';
   const emoji = r.emoji || '🎁';
-  const google = 'https://www.google.com/search?q=' + encodeURIComponent(r.busqueda || r.nombre);
   card.innerHTML = `
     <div class='foto'>
       ${r.imagen ? `<img src='${r.imagen}' alt='${r.nombre}'>` : emoji}
@@ -481,21 +540,20 @@ function tarjeta(r, i) {
       ${r.pista ? `<p class='pista'>🕵️ <b>Pista:</b> ${r.pista}</p>` : ''}
       ${r.precio ? `<div class='fila'><span class='precio'>${r.precio}</span></div>` : ''}
       <div class='botones'>
-        ${r.link
-          ? `<a class='btn ver' href='${r.link}' target='_blank' rel='noopener'>Ver regalo 🎁</a>`
-          : `<a class='btn buscar' href='${google}' target='_blank' rel='noopener'>Buscalo vos 🔍</a>`}
+        ${r.link ? `<a class='btn ver' href='${r.link}' target='_blank' rel='noopener'>Ver regalo 🎁</a>` : ''}
         <button class='btn elegir'></button>
       </div>
     </div>`;
   const btn = card.querySelector('.elegir');
-  const pintar = () => { card.classList.toggle('elegido', elegido()); btn.textContent = elegido() ? 'Deshacer ↩️' : 'Elige Juli 🤫'; };
+  const textos = r.link ? ['Elige Juli 🤫', 'Deshacer ↩️'] : ['Agregar ➕', 'Agregado ✔️ (quitar)'];
+  const pintar = () => { card.classList.toggle('elegido', elegido()); btn.textContent = elegido() ? textos[1] : textos[0]; };
   pintar();
   const img = card.querySelector('img');
   if (img) img.onerror = () => img.replaceWith(emoji);
   btn.onclick = () => {
     if (elegido()) { elegidos = elegidos.filter(x => x !== i); sonidoDeshacer(); }
     else { elegidos = [...elegidos, i]; sonidoElegir(); }
-    guardar(); pintar();
+    guardar(); pintar(); pintarResumen();
   };
   return card;
 }
@@ -520,7 +578,10 @@ function mapa() {
     m.appendChild(sec);
     if (ultimo) prepararBroma(sec);
   });
-  m.insertAdjacentHTML('beforeend', `<div class='meta'>🏆 Meta: elegir uno (o sorprenderme)</div>`);
+  m.insertAdjacentHTML('beforeend', `<div class='meta'>🏆 Meta: elegir uno (o sorprenderme)</div>
+    <section class='resumen'><h2>Tu lista 📝</h2><p class='sub'>Lo que vayas agregando aparece acá. Descargala para tenerla a mano.</p><div id='lista'></div><button class='btn pdf' id='pdf' type='button'>Descargar mi lista en PDF 📄</button></section>`);
+  $('pdf').onclick = descargarPDF;
+  pintarResumen();
 }
 
 /* ---------- Abrir el sobre ---------- */
