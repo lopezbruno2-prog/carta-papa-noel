@@ -95,6 +95,14 @@ h1{font-family:'Mountains of Christmas',cursive;color:var(--rojo);font-size:clam
 .resumen li a{color:var(--verde);font-weight:700;white-space:nowrap;text-decoration:none}
 .pdf{display:block;width:100%;background:var(--rojo);padding:13px;font-size:15px}
 .pdf:disabled{opacity:.45;cursor:default}
+.talle{font-size:13px;font-weight:700;color:var(--verde)}
+.talles{margin:30px auto 0;max-width:520px;background:var(--crema);border-radius:16px;padding:24px 20px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.talles h2{font-family:'Mountains of Christmas',cursive;color:var(--rojo);font-size:34px;text-align:center;line-height:1.1}
+.talles .sub{text-align:center;color:#666;font-size:14px;margin:4px 0 6px}
+.talles ul{list-style:none}
+.talles li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed #e0d3b8;font-size:15px}
+.talles li:last-child{border-bottom:none}
+.talles li b{color:var(--rojo);white-space:nowrap}
 .musica{position:fixed;right:16px;bottom:16px;z-index:15;width:54px;height:54px;border-radius:50%;border:2px solid var(--dorado);background:var(--rojo);font-size:24px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 footer{text-align:center;color:#fff;opacity:.7;margin-top:40px;font-size:14px}
 .gato{position:fixed;left:0;top:0;width:86px;z-index:6;pointer-events:none;will-change:transform;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
@@ -152,6 +160,15 @@ Y no te olvides de las vaquitas, que también se merecen su regalito 🐄🐾`,
   firma: 'Con todo mi amor, Bruno 🎅'
 };
 
+/* Mis talles: aparecen en la guía, en cada regalo y en el PDF */
+const TALLES = [
+  { emoji:'👕', que:'Remeras corte regular', talle:'XL' },
+  { emoji:'💪', que:'Remeras slim fit o musculosas', talle:'XXL' },
+  { emoji:'🧥', que:'Remeras oversize', talle:'L' },
+  { emoji:'👟', que:'Calzado', talle:'43.5 / 44 (28.5 cm)' },
+  { emoji:'🩲', que:'Boxers', talle:'XL' }
+];
+
 /* Volumen de la música de fondo: 0 = muda, 0.02 = muy bajita */
 const VOLUMEN_MUSICA = 0.012;
 
@@ -196,19 +213,19 @@ const NIVELES = [
 ];
 
 const REGALOS = [
-  { nivel:1, nombre:'Boxers',
+  { nivel:1, nombre:'Boxers', talle:'XL',
     descripcion:'Con lycra o de bambú, los que te parezcan más cómodos.',
     emoji:'🩲',
     pista:'Colores: negro, azul o gris.',
     busqueda:'boxer bambú hombre' },
 
-  { nivel:1, nombre:'Medias invisibles',
+  { nivel:1, nombre:'Medias invisibles', talle:'Para calzado 43.5 / 44',
     descripcion:'Más cortas que un soquete, que no se vean con las zapatillas.',
     emoji:'🧦',
     pista:'Que sean de buena marca, de las que no se bajan ni se rompen enseguida.',
     busqueda:'medias invisibles hombre' },
 
-  { nivel:2, nombre:'Remeras básicas',
+  { nivel:2, nombre:'Remeras básicas', talle:'XL (corte regular)',
     descripcion:'Una negra y una blanca, lisas.',
     emoji:'👕',
     pista:'Marcas que me gustan: Barnes Industries, Lesstime, Taller de Santa Clara o El Don.',
@@ -220,7 +237,7 @@ const REGALOS = [
     pista:'La única excepción de la cocina: esta sí vale 😉 No hace falta que sea muy grande.',
     busqueda:'tabla end grain madera' },
 
-  { nivel:3, nombre:'Remera adidas Trifolio Essentials Oversize',
+  { nivel:3, nombre:'Remera adidas Trifolio Essentials Oversize', talle:'L (es oversize)',
     descripcion:'Oversize, 100% algodón, con el trifolio bordado en el pecho.',
     imagen:'https://assets.adidas.com/images/w_500,f_auto,q_auto/e96a631d1c9f4d7d9eae5afad9963759_9366/Remera_Trifolio_Essentials_Oversize_Negro_KS8905_01_laydown.jpg',
     emoji:'👕',
@@ -228,19 +245,19 @@ const REGALOS = [
     precio:'$74.999',
     link:'https://www.adidas.com.ar/remera-trifolio-essentials-oversize/KS8905.html' },
 
-  { nivel:3, nombre:'Chomba NikeCourt Heritage',
+  { nivel:3, nombre:'Chomba NikeCourt Heritage', talle:'XL',
     descripcion:'Chomba de tenis clásica, negra con el cuello blanco.',
     emoji:'🎾',
     pista:'La negra con cuello blanco (código FQ2101-010).',
     link:'https://www.nike.com.ar/nikecourt-heritage-fq2101-010/p' },
 
-  { nivel:3, nombre:'Zapatillas Nike Field General Suede',
+  { nivel:3, nombre:'Zapatillas Nike Field General Suede', talle:'43.5 / 44 (28.5 cm)',
     descripcion:'De gamuza, estilo retro, verde militar claro con suela crema.',
     emoji:'👟',
     pista:'Color Light Army/Natural (código IF0666-300).',
     link:'https://www.nike.com.ar/nike-field-general-suede-if0666-300/p' },
 
-  { nivel:3, nombre:'Zapatillas Vans Old Skool',
+  { nivel:3, nombre:'Zapatillas Vans Old Skool', talle:'43.5 / 44 (28.5 cm)',
     descripcion:'Las clásicas de lona con la franja blanca al costado y puntera de gamuza.',
     imagen:'https://mmgrim2.azureedge.net/MediaFiles/Grimoldi/2026/10/6/12095452_800.jpg',
     emoji:'👟',
@@ -248,7 +265,7 @@ const REGALOS = [
     precio:'$165.000',
     link:'https://www.vans.com.ar/Product/Detail/VN000Z90Y6Z/' },
 
-  { nivel:3, nombre:'Pantalón adidas Firebird',
+  { nivel:3, nombre:'Pantalón adidas Firebird', talle:'XL',
     descripcion:'El clásico pantalón deportivo de tricot con las tres tiras al costado.',
     imagen:'https://assets.adidas.com/images/w_500,f_auto,q_auto/1651f914a4f0430490ed636fb21d1cf6_9366/Pantalon_Deportivo_Firebird_Negro_KD8315_21_model.jpg',
     emoji:'👖',
@@ -256,7 +273,7 @@ const REGALOS = [
     precio:'$149.999',
     link:'https://www.adidas.com.ar/pantalon-deportivo-firebird/KD8315.html?forceSelSize=XL' },
 
-  { nivel:3, nombre:'Zapatillas adidas Run 70s 2.0',
+  { nivel:3, nombre:'Zapatillas adidas Run 70s 2.0', talle:'44 (28.5 cm)',
     descripcion:'Retro estilo años 70, livianas y con amortiguación Cloudfoam.',
     emoji:'👟',
     pista:'Azul oscuro con las tiras blancas (código IH8586). Dicen que talla un poco chico.',
@@ -503,14 +520,20 @@ function descargarPDF() {
   doc.text('Lista de Juli Noel', X, y); y += 8;
   doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(110, 110, 110);
   doc.text('Los regalos que elegiste para Bruno - Navidad 2026', X, y); y += 12;
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(31, 94, 59);
+  doc.text('Mis talles', X, y); y += 6;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(70, 70, 70);
+  TALLES.forEach(t => { doc.text(`${sinEmojis(t.que)}: ${t.talle}`, X, y); y += 5; });
+  y += 4; doc.setDrawColor(224, 211, 184); doc.line(X, y, X + ANCHO, y); y += 10;
   lista.forEach((r, k) => {
     const pista = r.pista ? doc.splitTextToSize('Pista: ' + sinEmojis(r.pista), ANCHO) : [];
-    const alto = 20 + pista.length * 5;
+    const alto = 20 + pista.length * 5 + (r.talle ? 5 : 0);
     if (y + alto > 280) { doc.addPage(); y = 20; }
     doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(43, 43, 43);
     doc.text(`${k + 1}. ${sinEmojis(r.nombre)}`, X, y); y += 6;
     doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(110, 110, 110);
     doc.text(`Nivel ${r.nivel}${r.precio ? '   |   ' + r.precio : ''}`, X, y); y += 5.5;
+    if (r.talle) { doc.setTextColor(31, 94, 59); doc.text('Talle: ' + sinEmojis(r.talle), X, y); y += 5; }
     if (pista.length) { doc.setTextColor(70, 70, 70); doc.text(pista, X, y); y += pista.length * 5; }
     doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(31, 94, 59);
     const texto = r.link ? 'Ver el producto >' : 'Buscar en Google >';
@@ -539,6 +562,7 @@ function tarjeta(r, i) {
       <h3>${r.nombre}</h3>
       ${r.descripcion ? `<p class='desc'>${r.descripcion}</p>` : ''}
       ${r.pista ? `<p class='pista'>🕵️ <b>Pista:</b> ${r.pista}</p>` : ''}
+      ${r.talle ? `<p class='talle'>📏 Mi talle: ${r.talle}</p>` : ''}
       ${r.precio ? `<div class='fila'><span class='precio'>${r.precio}</span></div>` : ''}
       <div class='botones'>
         ${r.link ? `<a class='btn ver' href='${r.link}' target='_blank' rel='noopener'>Ver regalo 🎁</a>` : ''}
@@ -557,6 +581,10 @@ function tarjeta(r, i) {
     guardar(); pintar(); pintarResumen();
   };
   return card;
+}
+function htmlTalles() {
+  return `<section class='talles'><h2>Mis talles 📏</h2><p class='sub'>Por si te tienta algo que no está en la lista.</p><ul>` +
+    TALLES.map(t => `<li><span>${t.emoji} ${t.que}</span><b>${t.talle}</b></li>`).join('') + '</ul></section>';
 }
 function mapa() {
   const m = $('mapa'); m.innerHTML = '';
@@ -580,6 +608,7 @@ function mapa() {
     if (ultimo) prepararBroma(sec);
   });
   m.insertAdjacentHTML('beforeend', `<div class='meta'>🏆 Meta: elegir uno (o sorprenderme)</div>
+    ${htmlTalles()}
     <section class='resumen'><h2>Tu lista 📝</h2><p class='sub'>Lo que vayas agregando aparece acá. Descargala para tenerla a mano.</p><div id='lista'></div><button class='btn pdf' id='pdf' type='button'>Descargar mi lista en PDF 📄</button></section>`);
   $('pdf').onclick = descargarPDF;
   pintarResumen();
