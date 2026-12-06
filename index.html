@@ -184,14 +184,15 @@ const SANTA2 = `<svg viewBox='0 0 120 140' xmlns='http://www.w3.org/2000/svg'><e
 const SANTA3 = `<svg viewBox='0 0 120 140' xmlns='http://www.w3.org/2000/svg'><circle cx='60' cy='72' r='56' fill='#d4a537' opacity='.18'/><ellipse cx='60' cy='136' rx='34' ry='4' fill='rgba(0,0,0,.15)'/><rect x='40' y='108' width='16' height='20' fill='#b3202a'/><rect x='64' y='108' width='16' height='20' fill='#b3202a'/><rect x='37' y='125' width='21' height='9' rx='3' fill='#1d1d1d'/><rect x='62' y='125' width='21' height='9' rx='3' fill='#1d1d1d'/><path d='M28 70 L10 77' stroke='#f0b98d' stroke-width='16' stroke-linecap='round'/><path d='M10 77 L14 47' stroke='#f0b98d' stroke-width='13' stroke-linecap='round'/><circle cx='18' cy='67' r='9' fill='#f0b98d'/><circle cx='14' cy='42' r='8' fill='#f0b98d'/><path d='M92 70 L110 77' stroke='#f0b98d' stroke-width='16' stroke-linecap='round'/><path d='M110 77 L106 47' stroke='#f0b98d' stroke-width='13' stroke-linecap='round'/><circle cx='102' cy='67' r='9' fill='#f0b98d'/><circle cx='106' cy='42' r='8' fill='#f0b98d'/><path d='M22 64 L98 64 L80 112 L40 112Z' fill='#f0b98d'/><path d='M34 64 L86 64 L78 112 L42 112Z' fill='#b3202a'/><path d='M47 64 L60 84 L73 64' stroke='#f4f4f4' stroke-width='5' fill='none'/><path d='M50 92 h20 M51 99 h18 M60 88 v18' stroke='#7e141c' stroke-width='2'/><rect x='40' y='104' width='40' height='8' fill='#1d1d1d'/><rect x='52' y='101' width='16' height='13' rx='2' fill='#d4a537'/><rect x='50' y='54' width='20' height='13' fill='#f0b98d'/><rect x='44' y='26' width='32' height='34' rx='10' fill='#f0b98d'/><path d='M43 44 L43 58 Q46 73 60 75 Q74 73 77 58 L77 44 Q70 55 60 55 Q50 55 43 44Z' fill='#f4f4f4'/><path d='M50 56 Q55 52 60 55 Q65 52 70 56 Q65 59 60 57 Q55 59 50 56Z' fill='#e4e4e4'/><path d='M55 62 Q60 66 66 61' stroke='#7a3b2e' stroke-width='2' fill='none' stroke-linecap='round'/><path d='M44 37 h32 v6 q-4 4 -10 2 l-6 -3 l-6 3 q-6 2 -10 -2z' fill='#111'/><path d='M47 39 l6 0' stroke='#fff' stroke-width='1.2' opacity='.7'/><path d='M42 30 Q52 4 74 11 Q84 17 78 30Z' fill='#b3202a'/><rect x='40' y='26' width='40' height='8' rx='4' fill='#f4f4f4'/><circle cx='74' cy='10' r='5' fill='#f4f4f4'/><path d='M100 18 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z' fill='#d4a537'/><path d='M20 16 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5z' fill='#d4a537'/><path d='M104 98 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5z' fill='#d4a537'/></svg>`;
 
 /* foto: archivo subido al repositorio. Si no existe, se muestra el dibujo.
-   enfoque: dónde está Papá Noel en la foto (horizontal vertical). */
+   enfoque: qué parte de la foto entra en el círculo (horizontal vertical).
+   zoom: cuánto acercar (1 = nada). centro: hacia dónde acercar. */
 const NIVELES = [
   { n:1, nombre:'Papá Noel Humilde', lema:'El aguinaldo todavía no llegó, pero el amor sí.', svg:SANTA1,
-    foto:'nivel1.jpg', enfoque:'68% 30%' },
+    foto:'nivel1.jpg', enfoque:'0% 50%', zoom:2, centro:'50% 25%' },
   { n:2, nombre:'Papá Noel Original', lema:'Cobró el aguinaldo y se le nota.', svg:SANTA2,
-    foto:'nivel2.jpg', enfoque:'40% 20%' },
+    foto:'nivel2.jpg', enfoque:'50% 50%', zoom:1.4, centro:'62% 40%' },
   { n:3, nombre:'Papá Noel Maradona Master Gold Edition', lema:'Modo leyenda. Solo para valientes.', svg:SANTA3,
-    foto:'nivel3.jpg', enfoque:'80% 30%' }
+    foto:'nivel3.jpg', enfoque:'100% 50%', zoom:1.4, centro:'50% 35%' }
 ];
 
 const REGALOS = [
@@ -269,8 +270,8 @@ $('titulo').textContent = CONFIG.titulo;
 $('firma').textContent = CONFIG.firma;
 
 let elegidos = [];
-try { elegidos = JSON.parse(localStorage.getItem('elegidosJuli') || '[]'); } catch(e) {}
-const guardar = () => { try { localStorage.setItem('elegidosJuli', JSON.stringify(elegidos)); } catch(e) {} };
+try { elegidos = JSON.parse(localStorage.getItem('listaJuliNoel') || '[]'); } catch(e) {}
+const guardar = () => { try { localStorage.setItem('listaJuliNoel', JSON.stringify(elegidos)); } catch(e) {} };
 const buscarEnGoogle = r => 'https://www.google.com/search?q=' + encodeURIComponent(r.busqueda || r.nombre);
 const sinEmojis = t => (t || '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
 
@@ -475,7 +476,7 @@ function prepararBroma(sec) {
 
 /* ---------- Lista final y PDF ---------- */
 function listaElegida() {
-  return elegidos.slice().sort((a, b) => a - b).map(i => REGALOS[i]).filter(Boolean);
+  return REGALOS.filter(r => elegidos.includes(r.nombre));
 }
 function pintarResumen() {
   const caja = $('lista'), boton = $('pdf');
@@ -525,7 +526,7 @@ function descargarPDF() {
 /* ---------- Mapa de niveles ---------- */
 function tarjeta(r, i) {
   const card = document.createElement('article');
-  const elegido = () => elegidos.includes(i);
+  const elegido = () => elegidos.includes(r.nombre);
   card.className = 'card';
   const emoji = r.emoji || '🎁';
   card.innerHTML = `
@@ -551,8 +552,8 @@ function tarjeta(r, i) {
   const img = card.querySelector('img');
   if (img) img.onerror = () => img.replaceWith(emoji);
   btn.onclick = () => {
-    if (elegido()) { elegidos = elegidos.filter(x => x !== i); sonidoDeshacer(); }
-    else { elegidos = [...elegidos, i]; sonidoElegir(); }
+    if (elegido()) { elegidos = elegidos.filter(x => x !== r.nombre); sonidoDeshacer(); }
+    else { elegidos = [...elegidos, r.nombre]; sonidoElegir(); }
     guardar(); pintar(); pintarResumen();
   };
   return card;
@@ -565,7 +566,7 @@ function mapa() {
     const sec = document.createElement('section');
     sec.className = 'nivel n' + nv.n;
     const medalla = nv.foto
-      ? `<img src='${nv.foto}' alt='${nv.nombre}' style='object-position:${nv.enfoque || '50% 50%'}'>`
+      ? `<img src='${nv.foto}' alt='${nv.nombre}' style='object-position:${nv.enfoque || '50% 50%'};transform:scale(${nv.zoom || 1});transform-origin:${nv.centro || '50% 50%'}'>`
       : nv.svg;
     const parada = `<div class='parada ${k % 2 ? 'der' : ''}'><div class='medalla'>${medalla}</div><div><span class='chip'>Nivel ${nv.n}</span><h2>${nv.nombre}</h2><p>${nv.lema}</p></div></div>`;
     sec.innerHTML = ultimo
